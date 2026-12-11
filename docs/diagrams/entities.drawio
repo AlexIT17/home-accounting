@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net" scale="3" border="0">
   <diagram name="Страница-1" id="lRbdAcBdcmlQ0s15jwWK">
-    <mxGraphModel dx="858" dy="519" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="1241" dy="751" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -134,34 +134,46 @@
             <mxPoint x="340.0021367557282" y="-580.0047129645816" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="0bUbIMhQupuhND7UvdZs-5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Account&lt;br&gt;PK id&lt;br&gt;name, kind&lt;br&gt;opening_kopecks" vertex="1">
-          <mxGeometry height="60" width="120" x="280" y="80" as="geometry" />
+        <mxCell id="0bUbIMhQupuhND7UvdZs-18" parent="1" style="swimlane;swimlaneCorners=1;whiteSpace=wrap;html=1;" value="&lt;span style=&quot;font-weight: 400;&quot;&gt;Account&lt;/span&gt;" vertex="1">
+          <mxGeometry height="90" width="160" x="280" y="360" as="geometry" />
         </mxCell>
-        <mxCell id="0bUbIMhQupuhND7UvdZs-6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Category&lt;br&gt;PK id&lt;br&gt;name, kind" vertex="1">
-          <mxGeometry height="60" width="120" x="280" y="200" as="geometry" />
+        <mxCell id="0bUbIMhQupuhND7UvdZs-19" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="PK id&lt;br&gt;name, kind&lt;br&gt;opening_kopecks" vertex="1">
+          <mxGeometry height="70" width="160" x="280" y="380" as="geometry" />
         </mxCell>
-        <mxCell id="0bUbIMhQupuhND7UvdZs-7" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="LedgerEntry&lt;br&gt;PK id&lt;br&gt;FK account_id, category_id&lt;br&gt;booked_on, amount_kopecks&lt;br&gt;note" vertex="1">
-          <mxGeometry height="80" width="180" x="520" y="80" as="geometry" />
+        <mxCell id="0bUbIMhQupuhND7UvdZs-20" parent="1" style="swimlane;swimlaneCorners=1;whiteSpace=wrap;html=1;" value="&lt;span style=&quot;font-weight: 400;&quot;&gt;LedgerEntry&lt;/span&gt;" vertex="1">
+          <mxGeometry height="100" width="160" x="600" y="360" as="geometry" />
         </mxCell>
-        <mxCell id="0bUbIMhQupuhND7UvdZs-8" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Budget&lt;br&gt;PK id&lt;br&gt;FK category_id&lt;br&gt;period, limit_kopecks" vertex="1">
-          <mxGeometry height="60" width="120" x="520" y="200" as="geometry" />
+        <mxCell id="0bUbIMhQupuhND7UvdZs-21" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="PK id&lt;br&gt;FK account_id, category_id&lt;br&gt;booked_on, amount_kopecks&lt;br&gt;note" vertex="1">
+          <mxGeometry height="80" width="160" x="600" y="380" as="geometry" />
         </mxCell>
-        <mxCell id="0bUbIMhQupuhND7UvdZs-13" edge="1" parent="1" source="0bUbIMhQupuhND7UvdZs-5" style="edgeStyle=entityRelationEdgeStyle;fontSize=12;html=1;endArrow=ERzeroToMany;startArrow=ERmandOne;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=1;exitY=0.654;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="0bUbIMhQupuhND7UvdZs-7" value="">
-          <mxGeometry height="100" relative="1" width="100" as="geometry">
-            <mxPoint x="414" y="100" as="sourcePoint" />
-            <mxPoint x="514" as="targetPoint" />
-          </mxGeometry>
+        <mxCell id="0bUbIMhQupuhND7UvdZs-22" parent="1" style="swimlane;swimlaneCorners=1;whiteSpace=wrap;html=1;" value="&lt;span style=&quot;font-weight: 400;&quot;&gt;Category&lt;/span&gt;" vertex="1">
+          <mxGeometry height="90" width="160" x="280" y="520" as="geometry" />
         </mxCell>
-        <mxCell id="0bUbIMhQupuhND7UvdZs-15" edge="1" parent="1" source="0bUbIMhQupuhND7UvdZs-6" style="fontSize=12;html=1;endArrow=ERzeroToMany;startArrow=ERmandOne;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;" target="0bUbIMhQupuhND7UvdZs-7" value="">
-          <mxGeometry height="100" relative="1" width="100" as="geometry">
-            <mxPoint x="440" y="260" as="sourcePoint" />
-            <mxPoint x="540" y="160" as="targetPoint" />
-          </mxGeometry>
+        <mxCell id="0bUbIMhQupuhND7UvdZs-23" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="PK id&lt;br&gt;name, kind" vertex="1">
+          <mxGeometry height="70" width="160" x="280" y="540" as="geometry" />
         </mxCell>
-        <mxCell id="0bUbIMhQupuhND7UvdZs-16" edge="1" parent="1" source="0bUbIMhQupuhND7UvdZs-6" style="edgeStyle=entityRelationEdgeStyle;fontSize=12;html=1;endArrow=ERzeroToMany;startArrow=ERmandOne;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=1;exitY=0.667;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.667;entryDx=0;entryDy=0;entryPerimeter=0;" target="0bUbIMhQupuhND7UvdZs-8" value="">
+        <mxCell id="0bUbIMhQupuhND7UvdZs-25" parent="1" style="swimlane;swimlaneCorners=1;whiteSpace=wrap;html=1;" value="&lt;span style=&quot;font-weight: 400;&quot;&gt;Budget&lt;/span&gt;" vertex="1">
+          <mxGeometry height="90" width="160" x="600" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="0bUbIMhQupuhND7UvdZs-26" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="PK id&lt;br&gt;FK category_id&lt;br&gt;period, limit_kopecks" vertex="1">
+          <mxGeometry height="70" width="160" x="600" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="0bUbIMhQupuhND7UvdZs-28" edge="1" parent="1" source="0bUbIMhQupuhND7UvdZs-23" style="edgeStyle=entityRelationEdgeStyle;fontSize=12;html=1;endArrow=ERzeroToMany;startArrow=ERmandOne;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" target="0bUbIMhQupuhND7UvdZs-26" value="">
           <mxGeometry height="100" relative="1" width="100" x="-0.0833" as="geometry">
-            <mxPoint x="410" y="240" as="sourcePoint" />
-            <mxPoint x="510" y="240" as="targetPoint" />
+            <mxPoint x="440" y="560" as="sourcePoint" />
+            <mxPoint x="560" y="560" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="0bUbIMhQupuhND7UvdZs-29" edge="1" parent="1" source="0bUbIMhQupuhND7UvdZs-19" style="edgeStyle=entityRelationEdgeStyle;fontSize=12;html=1;endArrow=ERzeroToMany;startArrow=ERmandOne;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" target="0bUbIMhQupuhND7UvdZs-21" value="">
+          <mxGeometry height="100" relative="1" width="100" x="0.0623" as="geometry">
+            <mxPoint x="490" y="400" as="sourcePoint" />
+            <mxPoint x="610" y="401" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="0bUbIMhQupuhND7UvdZs-30" edge="1" parent="1" source="0bUbIMhQupuhND7UvdZs-23" style="fontSize=12;html=1;endArrow=ERzeroToMany;startArrow=ERmandOne;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=1;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;" target="0bUbIMhQupuhND7UvdZs-21" value="">
+          <mxGeometry height="100" relative="1" width="100" as="geometry">
+            <mxPoint x="440" y="550" as="sourcePoint" />
+            <mxPoint x="560" y="460" as="targetPoint" />
           </mxGeometry>
         </mxCell>
       </root>
