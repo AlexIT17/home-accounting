@@ -11,14 +11,18 @@
 | 08. Требования к программе | [Word](docs/08_Требования_Немов.docx) | [PDF](docs/08_Требования_Немов.pdf) |
 | 01. Техническое задание | [Word](docs/01_ТЗ_Немов.docx) | [PDF](docs/01_ТЗ_Немов.pdf) |
 | 02. Спецификация | [Word](docs/02_Спецификация_Немов.docx) | [PDF](docs/02_Спецификация_Немов.pdf) |
+| 05. Варианты использования | [Word](docs/05_UseCase_Немов.docx) | [PDF](docs/05_UseCase_Немов.pdf) |
 | 06. Макеты интерфейса | [Word](docs/06_Макеты_Немов.docx) | [PDF](docs/06_Макеты_Немов.pdf) |
 
 Для задания 02 подготовлены [скрипт SQLite](schema.sql), [учебная база и описание классов Room](docs/room/) и [исходники диаграмм](docs/diagrams/).
+
+Диаграмма вариантов использования доступна в форматах [PNG](docs/diagrams/05_UseCase_Немов.png) и [draw.io](docs/diagrams/05_UseCase_Немов.drawio).
 
 ## Интерфейс
 
 [Запустить прототип в Figma](https://www.figma.com/proto/RvqNberqSxudrrFbLJz1uO/Home?node-id=2-1730&page-id=1%3A5&scaling=contain) · [Открыть макеты в Figma](https://www.figma.com/design/RvqNberqSxudrrFbLJz1uO)
 
+- [Плагин для импорта макетов в Figma](docs/06/Figma/)
 - [Каркасы](docs/06/Wireframes/) и [макеты экранов](docs/06/Mockups/)
 - [Компоненты интерфейса](docs/06/UI-kit.png)
 - Схема переходов в форматах [PNG](docs/diagrams/06_Навигация.png) и [draw.io](docs/diagrams/06_Навигация.drawio)
