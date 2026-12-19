@@ -181,6 +181,7 @@ private fun EntryFields(f: FormViewModel, data: Books, go: Go) {
         listOf("E", "I").forEach { kind ->
             Box(Modifier.weight(1f).background(if (kind == f.kind) mint else paper)
                 .clickable {
+                    if (kind == f.kind) return@clickable
                     f.kind = kind
                     f.category = data.categories.firstOrNull { it.kind == kind }?.id ?: 0
                     f.clear()
