@@ -17,6 +17,7 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildTypes.getByName("debug") {
+        applicationIdSuffix = ".testing"
         enableUnitTestCoverage = true
         enableAndroidTestCoverage = true
     }
@@ -43,3 +44,26 @@ dependencies {
     androidTestImplementation("androidx.test:runner:1.7.0")
 }
 
+
+
+jacoco { toolVersion = "0.8.14" }
+
+// Run after testDebugUnitTest and connectedDebugAndroidTest.
+tasks.register<JacocoReport>("accountingCoverage") {
+    val outputsDir = layout.buildDirectory.dir("outputs")
+    executionData(fileTree(outputsDir) {
+        include("unit_test_code_coverage/debugUnitTest/*.exec",
+            "code_coverage/debugAndroidTest/**/*.ec")
+    })
+    classDirectories.setFrom(fileTree(layout.buildDirectory.dir(
+        "intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes"
+    )) {
+        include("ru/nemov/homeaccounting/data/**")
+        exclude("**/*_Impl*")
+    })
+    sourceDirectories.setFrom(files("src/main/java"))
+    reports {
+        xml.required.set(true)
+        html.required.set(true)
+    }
+}
