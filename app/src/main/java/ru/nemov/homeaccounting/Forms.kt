@@ -77,6 +77,15 @@ internal class FormViewModel : ViewModel() {
         return null
     }
 
+    private fun amountError(field: Int): Nothing? {
+        val reason = when {
+            hasLeadingZero(amount) -> R.string.leading_zero
+            field == R.string.opening_rub -> R.string.bad_opening
+            else -> R.string.bad_amount
+        }
+        return reject(field, reason)
+    }
+
     fun validate(page: Screen, id: Long, data: Books): (suspend AccountingDao.() -> Unit)? {
         val title = name.trim()
         if (page == Screen.AccountForm || page == Screen.CategoryForm || page == Screen.IncomeCategory) {
@@ -85,7 +94,7 @@ internal class FormViewModel : ViewModel() {
         return when (page) {
             Screen.AccountForm -> {
                 if (data.accounts.any { it.id != id && it.name.equals(title, true) }) return reject(R.string.name, R.string.duplicate)
-                val value = parseMoney(amount, true) ?: return reject(R.string.opening_rub, R.string.bad_opening)
+                val value = parseMoney(amount, true) ?: return amountError(R.string.opening_rub)
                 val a = Account(id, title, kind, value)
                 return { save(a) }
             }
@@ -103,7 +112,7 @@ internal class FormViewModel : ViewModel() {
     }
 
     private fun entry(id: Long, data: Books): (suspend AccountingDao.() -> Unit)? {
-        val value = parseMoney(amount) ?: return reject(R.string.amount, R.string.bad_amount)
+        val value = parseMoney(amount) ?: return amountError(R.string.amount)
         if (data.accounts.none { it.id == account }) return reject(R.string.account, R.string.required)
         if (data.categories.none { it.id == category && it.kind == kind }) return reject(R.string.category, R.string.required)
         val date = parseDay(day) ?: return reject(R.string.date_field, R.string.bad_date)
@@ -116,7 +125,7 @@ internal class FormViewModel : ViewModel() {
         if (data.categories.none { it.id == category && it.kind == "E" }) return reject(R.string.expense_category, R.string.required)
         if (data.budgets.any { it.id != id && it.categoryId == category && it.period == month })
             return reject(R.string.expense_category, R.string.duplicate_budget)
-        val value = parseMoney(amount) ?: return reject(R.string.limit_rub, R.string.bad_amount)
+        val value = parseMoney(amount) ?: return amountError(R.string.limit_rub)
         val b = Budget(id, category, month, value)
         return { save(b) }
     }

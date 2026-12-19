@@ -6,7 +6,9 @@ Android-приложение для личного учёта. Пользова�
 
 ## 03. Мобильное приложение
 
-[Скачать APK v1.0](https://github.com/AlexIT17/home-accounting/releases/download/v1.0/HomeAccounting.apk) · [Релиз и установка](https://github.com/AlexIT17/home-accounting/releases/tag/v1.0)
+[Скачать APK v1.1](https://github.com/AlexIT17/home-accounting/releases/download/v1.1/HomeAccounting-1.1.apk) · [Релиз v1.1](https://github.com/AlexIT17/home-accounting/releases/tag/v1.1) · [Архив v1.0](https://github.com/AlexIT17/home-accounting/releases/tag/v1.0)
+
+В версии 1.1 при сохранении операции, лимита или начального остатка приложение проверяет запись суммы. Для `000000` и `01234` появится подсказка. Суммы меньше рубля можно вводить как `0,50` или `0.50`. Нулевой остаток допустим при создании и изменении счёта.
 
 | Счета | Журнал | Бюджеты | Отчёт |
 |---|---|---|---|

@@ -10,6 +10,25 @@ import kotlinx.coroutines.test.*
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class UnitModelTest {
+    @Test fun leadingZerosShowAnErrorInEveryAmountField() {
+        val state = empty.copy(accounts = listOf(Account(1, "Карта", "CARD", 0)),
+            categories = listOf(Category(1, "Дом", "E")))
+        for ((page, field) in listOf(Screen.AccountForm to R.string.opening_rub,
+            Screen.EntryForm to R.string.amount, Screen.BudgetForm to R.string.limit_rub)) {
+            val form = FormViewModel()
+            form.start(page, 0, state, "2026-12")
+            form.name = "Тест"
+            for (input in listOf("000000", "01234")) {
+                form.amount = input
+                assertNull(form.validate(page, 0, state))
+                assertEquals(R.string.leading_zero, form.error(field))
+                assertEquals(input, form.amount)
+            }
+            form.amount = "0,50"
+            assertNotNull(form.validate(page, 0, state))
+        }
+    }
+
     private val empty = Books(emptyList(), emptyList(), emptyList(), emptyList(), emptyList())
     private class FakeStore(initial: Books) : BookStore {
         override val books = MutableStateFlow(initial)
