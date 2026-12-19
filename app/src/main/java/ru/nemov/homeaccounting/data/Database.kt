@@ -61,14 +61,20 @@ internal abstract class AppDatabase : RoomDatabase() {
 }
 
 /** Один снимок данных для всех экранов исключает частично обновлённые итоги. */
-internal class Repository(private val db: AppDatabase) {
-    val books = db.invalidationTracker.createFlow("Account", "Category", "LedgerEntry", "Budget").map {
+internal interface BookStore : AutoCloseable {
+    val books: kotlinx.coroutines.flow.Flow<Books>
+    suspend fun write(action: suspend AccountingDao.() -> Unit)
+}
+
+internal class Repository(private val db: AppDatabase) : BookStore {
+    override fun close() = db.close()
+    override val books = db.invalidationTracker.createFlow("Account", "Category", "LedgerEntry", "Budget").map {
         db.withTransaction {
             with(db.dao()) { Books(accounts(), categories(), journal(), budgets(), totals()) }
         }
     }
 
-    suspend fun write(action: suspend AccountingDao.() -> Unit) =
+    override suspend fun write(action: suspend AccountingDao.() -> Unit) =
         db.withTransaction { db.dao().action() }
 }
 

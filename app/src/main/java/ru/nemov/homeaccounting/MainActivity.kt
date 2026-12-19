@@ -1,6 +1,5 @@
 package ru.nemov.homeaccounting
 
-import android.app.Application
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
@@ -33,7 +32,14 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge(statusBarStyle = androidx.activity.SystemBarStyle.light(0, 0))
         setContent {
             MaterialTheme(lightColorScheme(primary = green, secondaryContainer = mint, background = paper,
-                surface = Color.White, onBackground = ink, onSurface = ink, error = red)) { Accounting() }
+                surface = Color.White, onBackground = ink, onSurface = ink, error = red)) {
+                val app = applicationContext
+                Accounting(viewModel {
+                    BooksViewModel(Repository(AppDatabase.open(app))) {
+                        Toast.makeText(app, it, Toast.LENGTH_SHORT).show()
+                    }
+                })
+            }
         }
     }
 }
@@ -49,16 +55,17 @@ internal enum class Screen(val title: Int, val icon: Int = 0) {
 internal typealias Go = (Screen, Long) -> Unit
 
 /** Общее состояние разделов и последовательная запись изменений. */
-internal class BooksViewModel(app: Application) : AndroidViewModel(app) {
-    private val db = AppDatabase.open(app)
-    private val repo = Repository(db)
+internal class BooksViewModel(
+    private val repo: BookStore,
+    private val notifyUser: (Int) -> Unit
+) : ViewModel() {
     val books = repo.books.catch { error = true }.stateIn<Books?>(viewModelScope, SharingStarted.Eagerly, null)
     var error by mutableStateOf(false)
     var filters by mutableStateOf(Filters())
     var period by mutableStateOf(YearMonth.now().toString())
     var busy by mutableStateOf(false)
 
-    fun message(id: Int) = Toast.makeText(getApplication<Application>(), id, Toast.LENGTH_SHORT).show()
+    fun message(id: Int) = notifyUser(id)
 
     fun write(messageId: Int, done: () -> Unit, action: suspend AccountingDao.() -> Unit) {
         if (busy) return
@@ -75,11 +82,11 @@ internal class BooksViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    override fun onCleared() = db.close()
+    override fun onCleared() = repo.close()
 }
 
 @Composable
-private fun Accounting(vm: BooksViewModel = viewModel()) {
+private fun Accounting(vm: BooksViewModel) {
     val books by vm.books.collectAsState()
     val nav = rememberNavController()
     val current by nav.currentBackStackEntryAsState()
