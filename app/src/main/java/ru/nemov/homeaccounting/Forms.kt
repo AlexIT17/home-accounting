@@ -46,6 +46,7 @@ internal class FormViewModel : ViewModel() {
                 kind = a?.kind ?: "CARD"
                 amount = a?.openingKopecks?.input() ?: "0"
             }
+            Screen.IncomeCategory -> kind = "I"
             Screen.CategoryForm -> data.categories.find { it.id == id }?.let {
                 name = it.name
                 kind = it.kind
@@ -78,7 +79,7 @@ internal class FormViewModel : ViewModel() {
 
     fun validate(page: Screen, id: Long, data: Books): (suspend AccountingDao.() -> Unit)? {
         val title = name.trim()
-        if (page == Screen.AccountForm || page == Screen.CategoryForm) {
+        if (page == Screen.AccountForm || page == Screen.CategoryForm || page == Screen.IncomeCategory) {
             if (title.length !in 1..80) return reject(R.string.name, R.string.bad_name)
         }
         return when (page) {
@@ -88,7 +89,7 @@ internal class FormViewModel : ViewModel() {
                 val a = Account(id, title, kind, value)
                 return { save(a) }
             }
-            Screen.CategoryForm -> {
+            Screen.IncomeCategory, Screen.CategoryForm -> {
                 if (data.categories.any { it.id != id && it.name.equals(title, true) && it.kind == kind })
                     return reject(R.string.name, R.string.duplicate)
                 if (data.categories.any { it.id == id && it.kind != kind && data.used(it) })
@@ -126,7 +127,7 @@ internal fun EditForm(page: Screen, id: Long, data: Books, vm: BooksViewModel,
                       go: Go, back: () -> Unit, form: FormViewModel = viewModel()) = Page {
     form.start(page, id, data, vm.period)
     when (page) {
-        Screen.AccountForm, Screen.CategoryForm -> NameFields(form, page == Screen.AccountForm)
+        Screen.AccountForm, Screen.IncomeCategory, Screen.CategoryForm -> NameFields(form, page == Screen.AccountForm)
         Screen.EntryForm -> EntryFields(form, data, go)
         else -> {
             CategoryPick(form, data, go, R.string.expense_category)
@@ -168,7 +169,7 @@ private fun NameFields(f: FormViewModel, account: Boolean) {
 @Composable
 private fun CategoryPick(f: FormViewModel, data: Books, go: Go, label: Int) {
     val options = data.categories.filter { it.kind == f.kind }.associate { it.id to it.name }
-    if (options.isEmpty()) Action(s(R.string.no_categories), mint) { go(Screen.CategoryForm, 0) }
+    if (options.isEmpty()) Action(s(R.string.no_categories), mint) { go(if (f.kind == "I") Screen.IncomeCategory else Screen.CategoryForm, 0) }
     else {
         LaunchedEffect(options) { if (f.category !in options) f.category = options.keys.first() }
         Pick(label, f.category, options, f.error(label)) { f.category = it; f.clear() }
@@ -181,6 +182,7 @@ private fun EntryFields(f: FormViewModel, data: Books, go: Go) {
         listOf("E", "I").forEach { kind ->
             Box(Modifier.weight(1f).background(if (kind == f.kind) mint else paper)
                 .clickable {
+                    if (kind == f.kind) return@clickable
                     f.kind = kind
                     f.category = data.categories.firstOrNull { it.kind == kind }?.id ?: 0
                     f.clear()

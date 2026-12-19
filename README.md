@@ -33,6 +33,33 @@ Android-приложение для личного учёта. Пользова�
 - [Главный экран и навигация](app/src/main/java/ru/nemov/homeaccounting/MainActivity.kt) используют общее состояние BooksViewModel. В [формах](app/src/main/java/ru/nemov/homeaccounting/Forms.kt) каждый черновик хранится в FormViewModel своего экрана.
 - [Правила расчётов и отбора](app/src/main/java/ru/nemov/homeaccounting/data/Rules.kt) проверяются [тестами JUnit](app/src/test/java/ru/nemov/homeaccounting/data/RulesTest.kt). Команда запуска — `.\gradlew.bat testDebugUnitTest`.
 
+## 07. Тестирование
+
+[Отчёт в PDF](docs/07_Тестирование_Немов.pdf) · [Тест-кейсы и матрица трассировки в Excel](docs/07_Тест-кейсы_Немов.xlsx) · [Снимки проверок](docs/07/screens/)
+
+Контрольная версия после исправлений — коммит 55c3504. Публичный выпуск v1.0 остаётся исходной версией для воспроизведения трёх ошибок. Описания и повторные проверки приведены в разделе 6 отчёта.
+
+| Проверка | Результат | Подтверждение |
+|---|---|---|
+| [JUnit и FakeStore](app/src/test/java/ru/nemov/homeaccounting) | 26 из 26 | [Gradle](docs/07/unit.png) |
+| [Room в памяти](app/src/androidTest/java/ru/nemov/homeaccounting/DataTest.kt) | 12 на каждой из трёх конфигураций | [Gradle](docs/07/device.png) |
+| [Compose и SQLite](app/src/androidTest/java/ru/nemov/homeaccounting/JourneyTest.kt) | 6 на каждой из трёх конфигураций | [Gradle](docs/07/device.png) |
+| Функциональные сценарии | 28 из 31 при первой проверке, 31 из 31 после исправлений | [Таблица и трассировка](docs/07_Тест-кейсы_Немов.xlsx) |
+| Покрытие строк пакета data | 71 из 74 (95,9 %) | [JaCoCo](docs/07/coverage.png), [XML](docs/07/accountingCoverage.xml) |
+
+Для повторения проверки запустите эмулятор в Android Studio. Использовались API 26, 34 и 37. Тесты интерфейса очищают базу отдельной debug-сборки с идентификатором ru.nemov.homeaccounting.testing. База подписанного выпуска хранится отдельно.
+
+Из корня проекта в PowerShell выполните команды по порядку.
+
+```powershell
+.\gradlew.bat test connectedAndroidTest
+.\gradlew.bat :app:accountingCoverage
+```
+
+Первую команду в Linux и macOS можно запустить через `./gradlew test connectedAndroidTest`. Откройте отчёты в `app/build/reports/tests/testDebugUnitTest`, `app/build/reports/androidTests/connected/debug` и `app/build/reports/jacoco/accountingCoverage/html`. При проверке числа тестов на устройствах учитывайте, что на каждом эмуляторе должно выполниться 18 проверок. Если при повторном запуске возникает INSTALL_FAILED_ALREADY_EXISTS, удалите с тестового эмулятора только пакеты ru.nemov.homeaccounting.testing и ru.nemov.homeaccounting.testing.test и повторите запуск.
+
+В столбце «Снимок» на листе «Тест-кейсы» приведены имена файлов из [docs/07/screens](docs/07/screens). Дополнительные снимки исходных ошибок — [BUG-001](docs/07/screens/after.png), [BUG-002](docs/07/screens/shift.png) и [BUG-003](docs/07/screens/wrong.png).
+
 ## Документы
 
 | Задание | Редактируемый документ | Копия для просмотра |
@@ -43,6 +70,7 @@ Android-приложение для личного учёта. Пользова�
 | 03. Пояснительная записка к приложению | [Word](docs/03_Приложение_Немов.docx) | [PDF](docs/03_Приложение_Немов.pdf) |
 | 05. Варианты использования | [Word](docs/05_UseCase_Немов.docx) | [PDF](docs/05_UseCase_Немов.pdf) |
 | 06. Макеты интерфейса | [Word](docs/06_Макеты_Немов.docx) | [PDF](docs/06_Макеты_Немов.pdf) |
+| 07. Отчёт о тестировании | [Word](docs/07_Тестирование_Немов.docx) | [PDF](docs/07_Тестирование_Немов.pdf) |
 
 Для задания 02 подготовлены [скрипт SQLite](schema.sql), [учебная база и описание классов Room](docs/room/) и [исходники диаграмм](docs/diagrams/).
 
