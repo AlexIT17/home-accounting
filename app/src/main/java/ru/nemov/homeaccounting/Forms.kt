@@ -46,6 +46,7 @@ internal class FormViewModel : ViewModel() {
                 kind = a?.kind ?: "CARD"
                 amount = a?.openingKopecks?.input() ?: "0"
             }
+            Screen.IncomeCategory -> kind = "I"
             Screen.CategoryForm -> data.categories.find { it.id == id }?.let {
                 name = it.name
                 kind = it.kind
@@ -76,19 +77,28 @@ internal class FormViewModel : ViewModel() {
         return null
     }
 
+    private fun amountError(field: Int): Nothing? {
+        val reason = when {
+            hasLeadingZero(amount) -> R.string.leading_zero
+            field == R.string.opening_rub -> R.string.bad_opening
+            else -> R.string.bad_amount
+        }
+        return reject(field, reason)
+    }
+
     fun validate(page: Screen, id: Long, data: Books): (suspend AccountingDao.() -> Unit)? {
         val title = name.trim()
-        if (page == Screen.AccountForm || page == Screen.CategoryForm) {
+        if (page == Screen.AccountForm || page == Screen.CategoryForm || page == Screen.IncomeCategory) {
             if (title.length !in 1..80) return reject(R.string.name, R.string.bad_name)
         }
         return when (page) {
             Screen.AccountForm -> {
                 if (data.accounts.any { it.id != id && it.name.equals(title, true) }) return reject(R.string.name, R.string.duplicate)
-                val value = parseMoney(amount, true) ?: return reject(R.string.opening_rub, R.string.bad_opening)
+                val value = parseMoney(amount, true) ?: return amountError(R.string.opening_rub)
                 val a = Account(id, title, kind, value)
                 return { save(a) }
             }
-            Screen.CategoryForm -> {
+            Screen.IncomeCategory, Screen.CategoryForm -> {
                 if (data.categories.any { it.id != id && it.name.equals(title, true) && it.kind == kind })
                     return reject(R.string.name, R.string.duplicate)
                 if (data.categories.any { it.id == id && it.kind != kind && data.used(it) })
@@ -102,7 +112,7 @@ internal class FormViewModel : ViewModel() {
     }
 
     private fun entry(id: Long, data: Books): (suspend AccountingDao.() -> Unit)? {
-        val value = parseMoney(amount) ?: return reject(R.string.amount, R.string.bad_amount)
+        val value = parseMoney(amount) ?: return amountError(R.string.amount)
         if (data.accounts.none { it.id == account }) return reject(R.string.account, R.string.required)
         if (data.categories.none { it.id == category && it.kind == kind }) return reject(R.string.category, R.string.required)
         val date = parseDay(day) ?: return reject(R.string.date_field, R.string.bad_date)
@@ -115,7 +125,7 @@ internal class FormViewModel : ViewModel() {
         if (data.categories.none { it.id == category && it.kind == "E" }) return reject(R.string.expense_category, R.string.required)
         if (data.budgets.any { it.id != id && it.categoryId == category && it.period == month })
             return reject(R.string.expense_category, R.string.duplicate_budget)
-        val value = parseMoney(amount) ?: return reject(R.string.limit_rub, R.string.bad_amount)
+        val value = parseMoney(amount) ?: return amountError(R.string.limit_rub)
         val b = Budget(id, category, month, value)
         return { save(b) }
     }
@@ -126,7 +136,7 @@ internal fun EditForm(page: Screen, id: Long, data: Books, vm: BooksViewModel,
                       go: Go, back: () -> Unit, form: FormViewModel = viewModel()) = Page {
     form.start(page, id, data, vm.period)
     when (page) {
-        Screen.AccountForm, Screen.CategoryForm -> NameFields(form, page == Screen.AccountForm)
+        Screen.AccountForm, Screen.IncomeCategory, Screen.CategoryForm -> NameFields(form, page == Screen.AccountForm)
         Screen.EntryForm -> EntryFields(form, data, go)
         else -> {
             CategoryPick(form, data, go, R.string.expense_category)
@@ -168,7 +178,7 @@ private fun NameFields(f: FormViewModel, account: Boolean) {
 @Composable
 private fun CategoryPick(f: FormViewModel, data: Books, go: Go, label: Int) {
     val options = data.categories.filter { it.kind == f.kind }.associate { it.id to it.name }
-    if (options.isEmpty()) Action(s(R.string.no_categories), mint) { go(Screen.CategoryForm, 0) }
+    if (options.isEmpty()) Action(s(R.string.no_categories), mint) { go(if (f.kind == "I") Screen.IncomeCategory else Screen.CategoryForm, 0) }
     else {
         LaunchedEffect(options) { if (f.category !in options) f.category = options.keys.first() }
         Pick(label, f.category, options, f.error(label)) { f.category = it; f.clear() }
@@ -181,6 +191,7 @@ private fun EntryFields(f: FormViewModel, data: Books, go: Go) {
         listOf("E", "I").forEach { kind ->
             Box(Modifier.weight(1f).background(if (kind == f.kind) mint else paper)
                 .clickable {
+                    if (kind == f.kind) return@clickable
                     f.kind = kind
                     f.category = data.categories.firstOrNull { it.kind == kind }?.id ?: 0
                     f.clear()

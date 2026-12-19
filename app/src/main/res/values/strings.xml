@@ -92,6 +92,7 @@
     <string name="keep_entries">%1$s. Все операции сохранятся.</string>
     <string name="linked_account">У счёта есть операции. Сначала перенесите или удалите их.</string>
     <string name="linked_category">Категория используется в операциях или бюджетах.</string>
+    <string name="leading_zero">Уберите лишние нули в начале суммы. Например, введите 1234 или 0,50.</string>
     <string name="bad_amount">Введите сумму больше нуля. До 12 цифр в рублях и двух после запятой.</string>
     <string name="bad_opening">Укажите остаток с точностью до копейки. До 12 цифр в рублях.</string>
     <string name="bad_date">Укажите существующую дату в формате ДД.ММ.ГГГГ.</string>
