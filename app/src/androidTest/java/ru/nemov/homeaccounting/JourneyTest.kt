@@ -29,6 +29,12 @@ class JourneyTest {
     }
 
     private fun tap(text: String) {
+        if (text == "Операция" || text == "Бюджет") {
+            await(if (text == "Операция") "Основная карта" else "Период")
+            ui.onNodeWithTag("addRecord").performClick()
+            ui.waitForIdle()
+            return
+        }
         await(text)
         ui.onAllNodesWithText(text).onLast().performClick()
         ui.waitForIdle()

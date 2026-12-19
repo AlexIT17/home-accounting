@@ -42,6 +42,7 @@ dependencies {
     testImplementation("junit:junit:4.13.2")
     androidTestImplementation("androidx.test.ext:junit:1.3.0")
     androidTestImplementation("androidx.test:runner:1.7.0")
+    androidTestImplementation("androidx.test.espresso:espresso-core:3.8.0-alpha04")
 }
 
 
@@ -50,6 +51,8 @@ jacoco { toolVersion = "0.8.14" }
 
 // Run after testDebugUnitTest and connectedDebugAndroidTest.
 tasks.register<JacocoReport>("accountingCoverage") {
+    dependsOn("compileDebugKotlin")
+    mustRunAfter("testDebugUnitTest", "connectedDebugAndroidTest")
     val outputsDir = layout.buildDirectory.dir("outputs")
     executionData(fileTree(outputsDir) {
         include("unit_test_code_coverage/debugUnitTest/*.exec",
@@ -67,3 +70,5 @@ tasks.register<JacocoReport>("accountingCoverage") {
         html.required.set(true)
     }
 }
+
+

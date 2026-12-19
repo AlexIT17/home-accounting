@@ -1,6 +1,7 @@
 package ru.nemov.homeaccounting
 
 import android.os.Bundle
+import androidx.compose.ui.platform.testTag
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
@@ -161,6 +162,7 @@ private fun AddButton(page: Screen, go: Go) {
     val budget = page == Screen.Budgets
     if (budget || page == Screen.Home || page == Screen.Journal) {
         ExtendedFloatingActionButton(
+            modifier = Modifier.testTag("addRecord"),
             text = { Text(s(if (budget) R.string.budget else R.string.operation), fontSize = 16.sp) },
             icon = { Glyph(R.drawable.ic_plus, color = Color.White) },
             onClick = { go(if (budget) Screen.BudgetForm else Screen.EntryForm, 0) },
