@@ -177,8 +177,9 @@ private fun ColumnScope.Chart(data: Books, costs: List<Total>, spent: Long) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Box(Modifier.size(12.dp).background(colors[i % colors.size], panelShape))
             Text(data.name(total.categoryId), Modifier.weight(1f), fontSize = 15.sp)
-            Text(s(R.string.percent, money(total.amount), share(total.amount, spent)), fontSize = 14.sp, fontWeight = SemiBold)
+            Text(String.format(russian, s(R.string.percent), money(total.amount), share(total.amount, spent)), fontSize = 14.sp, fontWeight = SemiBold)
         }
         if (i < costs.lastIndex) HorizontalDivider(color = line)
     }
 }
+

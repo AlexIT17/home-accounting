@@ -41,7 +41,7 @@ import androidx.activity.enableEdgeToEdge
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableEdgeToEdge(statusBarStyle = androidx.activity.SystemBarStyle.light(0, 0))
         setContent {
             MaterialTheme(lightColorScheme(primary = green, secondaryContainer = mint, background = paper,
                 surface = Color.White, onBackground = ink, onSurface = ink, error = red)) { Accounting() }
@@ -190,4 +190,5 @@ private fun Header(page: Screen, id: Long, go: Go, back: () -> Unit) {
         if (page == Screen.Journal) IconButton({ go(Screen.FiltersPage, 0) }) { Glyph(R.drawable.ic_filters, s(R.string.filters)) }
     }
 }
+
 
