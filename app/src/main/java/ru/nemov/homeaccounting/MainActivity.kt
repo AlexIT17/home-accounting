@@ -78,6 +78,7 @@ internal class BooksViewModel(app: Application) : AndroidViewModel(app) {
             try {
                 repo.write(action)
                 message(messageId)
+                busy = false
                 done()
             } catch (e: android.database.SQLException) {
                 message(R.string.write_error)
@@ -189,3 +190,4 @@ private fun Header(page: Screen, id: Long, go: Go, back: () -> Unit) {
         if (page == Screen.Journal) IconButton({ go(Screen.FiltersPage, 0) }) { Glyph(R.drawable.ic_filters, s(R.string.filters)) }
     }
 }
+
