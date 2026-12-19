@@ -1,1 +1,14 @@
 .~lock.*#
+.gradle/
+.idea/
+.kotlin/
+build/
+local.properties
+*.iml
+*.jks
+*.keystore
+*.apk
+keystore.properties
+captures/
+.externalNativeBuild/
+.cxx/
