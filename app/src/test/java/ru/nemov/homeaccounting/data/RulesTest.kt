@@ -4,6 +4,22 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class RulesTest {
+    @Test fun rejectsLeadingZeros() {
+        for (input in listOf("00", "000000", "01234", "00.01", "01,20", "-012", " 001 ")) {
+            assertNull(input, parseMoney(input))
+            assertNull(input, parseMoney(input, true))
+        }
+    }
+
+    @Test fun preservesValidAmounts() {
+        assertEquals(0L, parseMoney("0", true))
+        assertEquals(0L, parseMoney("0,00", true))
+        assertNull(parseMoney("0,00"))
+        assertEquals(50L, parseMoney("0,50"))
+        assertEquals(-50L, parseMoney("-0.50", true))
+        assertEquals(123400L, parseMoney("1234"))
+    }
+
     private val purchase = Entry(LedgerEntry(1, 1, 3, "2026-12-14", 65000, "Молоко и хлеб"), "Карта", "Продукты", "E")
     private val salary = Entry(LedgerEntry(2, 2, 4, "2026-11-03", 200000), "Кошелёк", "Работа", "I")
     private val rows = listOf(purchase, salary)
