@@ -43,7 +43,7 @@ internal enum class Screen(val title: Int, val icon: Int = 0) {
     Budgets(R.string.budgets, R.drawable.ic_cash), Report(R.string.report, R.drawable.ic_chart),
     Categories(R.string.categories), FiltersPage(R.string.filters), Exit(R.string.exit),
     AccountCard(R.string.account), CategoryCard(R.string.category), EntryCard(R.string.operation), BudgetCard(R.string.budget),
-    AccountForm(R.string.new_account), CategoryForm(R.string.new_category), EntryForm(R.string.new_operation), BudgetForm(R.string.new_budget)
+    IncomeCategory(R.string.new_category), AccountForm(R.string.new_account), CategoryForm(R.string.new_category), EntryForm(R.string.new_operation), BudgetForm(R.string.new_budget)
 }
 
 internal typealias Go = (Screen, Long) -> Unit
