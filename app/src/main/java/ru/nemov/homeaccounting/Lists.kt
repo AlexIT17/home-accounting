@@ -21,10 +21,10 @@ import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 import ru.nemov.homeaccounting.data.*
 
-private fun symbol(index: Int, income: Boolean) = when {
+internal fun symbol(name: String, income: Boolean) = when {
     income -> R.drawable.ic_cash
-    index == 0 -> R.drawable.ic_cart
-    index == 1 -> R.drawable.ic_bus
+    name == "Продукты" -> R.drawable.ic_cart
+    name == "Транспорт" -> R.drawable.ic_bus
     else -> R.drawable.ic_tag
 }
 
@@ -47,8 +47,8 @@ internal fun Home(data: Books, go: Go) = Page {
 
 @Composable
 internal fun Categories(data: Books, go: Go) = Page {
-    data.categories.forEachIndexed { index, c ->
-        Tile(symbol(index, c.kind == "I"), c.name, s(if (c.kind == "I") R.string.income else R.string.expense)) {
+    data.categories.forEach { c ->
+        Tile(symbol(c.name, c.kind == "I"), c.name, s(if (c.kind == "I") R.string.income else R.string.expense)) {
             go(Screen.CategoryCard, c.id)
         }
     }
@@ -76,7 +76,7 @@ internal fun Journal(data: Books, vm: BooksViewModel, go: Go) {
         }
         items(entries, key = { it.row.id }) { e ->
             val income = e.kind == "I"
-            val icon = symbol(data.categories.indexOfFirst { it.id == e.row.categoryId }, income)
+            val icon = symbol(e.category, income)
             val date = LocalDate.parse(e.row.bookedOn).format(dateFormat)
             val details = listOfNotNull(s(if (income) R.string.income else R.string.expense), date, e.row.note).joinToString(" · ")
             Tile(icon, e.category, details, s(if (income) R.string.signed_income else R.string.signed_expense,
