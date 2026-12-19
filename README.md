@@ -6,6 +6,8 @@ Android-приложение для личного учёта. Пользова�
 
 ## 03. Мобильное приложение
 
+[Скачать APK v1.0](https://github.com/AlexIT17/home-accounting/releases/download/v1.0/HomeAccounting.apk) · [Релиз и установка](https://github.com/AlexIT17/home-accounting/releases/tag/v1.0)
+
 | Счета | Журнал | Бюджеты | Отчёт |
 |---|---|---|---|
 | ![Счета](docs/03/home.png) | ![Журнал](docs/03/journal.png) | ![Бюджеты](docs/03/budgets.png) | ![Отчёт](docs/03/report.png) |
@@ -38,6 +40,7 @@ Android-приложение для личного учёта. Пользова�
 | 08. Требования к программе | [Word](docs/08_Требования_Немов.docx) | [PDF](docs/08_Требования_Немов.pdf) |
 | 01. Техническое задание | [Word](docs/01_ТЗ_Немов.docx) | [PDF](docs/01_ТЗ_Немов.pdf) |
 | 02. Спецификация | [Word](docs/02_Спецификация_Немов.docx) | [PDF](docs/02_Спецификация_Немов.pdf) |
+| 03. Пояснительная записка к приложению | [Word](docs/03_Приложение_Немов.docx) | [PDF](docs/03_Приложение_Немов.pdf) |
 | 05. Варианты использования | [Word](docs/05_UseCase_Немов.docx) | [PDF](docs/05_UseCase_Немов.pdf) |
 | 06. Макеты интерфейса | [Word](docs/06_Макеты_Немов.docx) | [PDF](docs/06_Макеты_Немов.pdf) |
 
