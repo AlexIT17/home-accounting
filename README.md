@@ -82,12 +82,13 @@ Android-приложение для личного учёта. Пользова�
 
 ## Интерфейс
 
-[Запустить прототип в Figma](https://www.figma.com/proto/RvqNberqSxudrrFbLJz1uO/Home?node-id=2-1730&page-id=1%3A5&scaling=contain) · [Открыть макеты в Figma](https://www.figma.com/design/RvqNberqSxudrrFbLJz1uO)
+[Скачать интерактивный HTML-прототип 1.1](https://github.com/AlexIT17/home-accounting/raw/refs/heads/main/docs/06/06_%D0%9F%D1%80%D0%BE%D1%82%D0%BE%D1%82%D0%B8%D0%BF.html)
+
+Откройте скачанный файл в браузере. В примере за декабрь на карте уже учтены доход 2 000 ₽ и проезд 350 ₽. Нажмите «+ Операция», проверьте отказ для `01234` и сохраните покупку на 650 ₽. Найдите «МОЛОКО», исправьте сумму на 850 ₽ и удалите запись. Обновление страницы возвращает исходные данные.
 
 - [Плагин для импорта макетов в Figma](docs/06/Figma/)
 - [Каркасы](docs/06/Wireframes/) и [макеты экранов](docs/06/Mockups/)
 - [Компоненты интерфейса](docs/06/UI-kit.png)
 - Схема переходов в форматах [PNG](docs/diagrams/06_Навигация.png) и [draw.io](docs/diagrams/06_Навигация.drawio)
 
-Для демонстрации без интернета скачайте [HTML-прототип](docs/06/06_Прототип.html) и откройте его в браузере. В нём можно добавить покупку, найти её по комментарию, изменить сумму и удалить запись. При обновлении страницы восстанавливаются исходные данные.
-
+Архив Figma до обновления 1.1 — [Прототип](https://www.figma.com/proto/RvqNberqSxudrrFbLJz1uO/Home?node-id=2-1730&page-id=1%3A5&scaling=contain) · [Макеты](https://www.figma.com/design/RvqNberqSxudrrFbLJz1uO). Для версии 1.1 используйте HTML и файлы импорта выше.
