@@ -85,6 +85,14 @@ Android-приложение для личного учёта. Пользова�
 
 ## Интерфейс
 
+[Макеты в Figma](https://www.figma.com/design/DjA2XglW06WQ2oYjpVKHOz/Home?node-id=1-2) · [Запустить прототип 1.1](https://www.figma.com/proto/DjA2XglW06WQ2oYjpVKHOz/Home?node-id=1-53&page-id=1%3A3&scaling=contain&starting-point-node-id=1%3A53)
+
+[<img src="docs/06/Figma-QR.png" width="216" alt="QR-код для запуска прототипа 1.1 в Figma">](https://www.figma.com/proto/DjA2XglW06WQ2oYjpVKHOz/Home?node-id=1-53&page-id=1%3A3&scaling=contain&starting-point-node-id=1%3A53)
+
+В Figma откройте S-01 и нажмите «+ Операция». Нажмите поле суммы, чтобы увидеть ошибку для `01234`, затем ещё раз, чтобы вернуть 650 ₽. Сохраните покупку, нажмите на поиск и выберите «Продукты». Нажмите «Изменить» и сохраните 850 ₽. Отмените удаление, затем повторите и подтвердите его. В журнале останутся две операции.
+
+Для свободного ввода сумм и дат используйте HTML-версию.
+
 [Скачать интерактивный HTML-прототип 1.1](https://github.com/AlexIT17/home-accounting/raw/refs/heads/main/docs/06/06_%D0%9F%D1%80%D0%BE%D1%82%D0%BE%D1%82%D0%B8%D0%BF.html)
 
 Откройте скачанный файл в браузере. В примере за декабрь на карте уже учтены доход 2 000 ₽ и проезд 350 ₽. Нажмите «+ Операция», проверьте отказ для `01234` и сохраните покупку на 650 ₽. Найдите «МОЛОКО», исправьте сумму на 850 ₽ и удалите запись. Обновление страницы возвращает исходные данные.
@@ -93,5 +101,3 @@ Android-приложение для личного учёта. Пользова�
 - [Каркасы](docs/06/Wireframes/) и [макеты экранов](docs/06/Mockups/)
 - [Компоненты интерфейса](docs/06/UI-kit.png)
 - Схема переходов в форматах [PNG](docs/diagrams/06_Навигация.png) и [draw.io](docs/diagrams/06_Навигация.drawio)
-
-Архив Figma до обновления 1.1 — [Прототип](https://www.figma.com/proto/RvqNberqSxudrrFbLJz1uO/Home?node-id=2-1730&page-id=1%3A5&scaling=contain) · [Макеты](https://www.figma.com/design/RvqNberqSxudrrFbLJz1uO). Для версии 1.1 используйте HTML и файлы импорта выше.
